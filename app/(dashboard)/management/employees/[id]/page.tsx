@@ -197,8 +197,8 @@ export default async function EmployeeDetailPage({
               <div>
                 <p className="text-sm text-muted-foreground">Reports To</p>
                 <p className="font-medium">
-                  {employee.manager
-                    ? `${employee.manager.first_name} ${employee.manager.last_name}`
+                  {employee.manager?.[0]
+                    ? `${employee.manager[0].first_name} ${employee.manager[0].last_name}`
                     : "Not assigned"}
                 </p>
               </div>

@@ -159,7 +159,7 @@ export function LeaveRequestForm({
     : 0;
 
   const isInsufficientBalance =
-    selectedLeaveType && daysRequested > availableBalance;
+    selectedLeaveType != null && daysRequested > availableBalance;
 
   return (
     <Card>

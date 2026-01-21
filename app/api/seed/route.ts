@@ -167,6 +167,7 @@ export async function POST() {
             employee_code: employeeCode,
             first_name: user.firstName,
             last_name: user.lastName,
+            email: user.email,
             joining_date: user.joiningDate.toISOString().split("T")[0],
             designation: user.designation,
             department_id: deptData.id,

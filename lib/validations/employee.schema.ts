@@ -55,9 +55,9 @@ export const employeeCreateSchema = z.object({
     .string()
     .min(2, "Designation must be at least 2 characters")
     .max(100, "Designation must be less than 100 characters"),
-  department_id: z.coerce.number().optional(),
-  manager_id: z.coerce.number().optional(),
-  salary: z.coerce
+  department_id: z.number().optional(),
+  manager_id: z.number().optional(),
+  salary: z
     .number()
     .positive("Salary must be a positive number")
     .optional(),

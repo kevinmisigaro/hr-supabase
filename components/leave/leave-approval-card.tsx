@@ -66,19 +66,26 @@ export function LeaveApprovalCard({ request, approverId }: LeaveApprovalCardProp
         return;
       }
 
-      // Update leave balance
-      await supabase
+      // Update leave balance - first get current balance, then increment
+      const currentYear = new Date().getFullYear();
+      const { data: balanceData } = await supabase
         .from("employee_leave_balances")
-        .update({
-          used_days: supabase.rpc("increment_used_days", {
-            emp_id: request.employee_id,
-            leave_type: request.leave_type_id,
-            days: request.days_requested,
-          }),
-        })
+        .select("used_days")
         .eq("employee_id", request.employee_id)
         .eq("leave_type_id", request.leave_type_id)
-        .eq("year", new Date().getFullYear());
+        .eq("year", currentYear)
+        .single();
+
+      if (balanceData) {
+        await supabase
+          .from("employee_leave_balances")
+          .update({
+            used_days: balanceData.used_days + request.days_requested,
+          })
+          .eq("employee_id", request.employee_id)
+          .eq("leave_type_id", request.leave_type_id)
+          .eq("year", currentYear);
+      }
 
       toast.success("Leave request approved");
       router.refresh();

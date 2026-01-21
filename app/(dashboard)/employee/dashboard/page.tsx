@@ -99,7 +99,7 @@ export default async function EmployeeDashboardPage() {
         <ProfileCard
           employee={employee}
           department={employee.department}
-          manager={employee.manager}
+          manager={employee.manager?.[0] ?? null}
         />
 
         {/* Attendance Card */}

@@ -49,7 +49,7 @@ export default async function ProfilePage() {
       <ProfileView
         employee={employee}
         department={employee.department}
-        manager={employee.manager}
+        manager={employee.manager?.[0] ?? null}
       />
     </div>
   );
