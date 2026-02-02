@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2 } from "lucide-react";
+import { Loader2, Info } from "lucide-react";
 import { toast } from "sonner";
 
 import { createClient } from "@/lib/supabase/client";
@@ -21,6 +21,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert";
 
 export function LoginForm() {
   const router = useRouter();
@@ -84,15 +89,42 @@ export function LoginForm() {
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Sign In</CardTitle>
-        <CardDescription>
-          Enter your credentials to access your account
-        </CardDescription>
-      </CardHeader>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <CardContent className="space-y-4">
+    <div className="space-y-4">
+      <Alert>
+        <Info className="h-4 w-4" />
+        <AlertTitle>Demo Credentials</AlertTitle>
+        <AlertDescription>
+          <div className="mt-2 space-y-2 text-sm">
+            <div className="font-medium">Use these credentials to test the application:</div>
+            <div className="grid gap-2 mt-2">
+              <div className="flex flex-col gap-1 p-2 bg-muted rounded">
+                <span className="font-semibold text-primary">Admin</span>
+                <span>Email: admin@demo.com</span>
+                <span>Password: Admin@123</span>
+              </div>
+              <div className="flex flex-col gap-1 p-2 bg-muted rounded">
+                <span className="font-semibold text-primary">Manager</span>
+                <span>Email: manager@demo.com</span>
+                <span>Password: Manager@123</span>
+              </div>
+              <div className="flex flex-col gap-1 p-2 bg-muted rounded">
+                <span className="font-semibold text-primary">Employee</span>
+                <span>Email: employee@demo.com</span>
+                <span>Password: Employee@123</span>
+              </div>
+            </div>
+          </div>
+        </AlertDescription>
+      </Alert>
+      <Card>
+        <CardHeader>
+          <CardTitle>Sign In</CardTitle>
+          <CardDescription>
+            Enter your credentials to access your account
+          </CardDescription>
+        </CardHeader>
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <CardContent className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
             <Input
@@ -134,5 +166,6 @@ export function LoginForm() {
         </CardFooter>
       </form>
     </Card>
+    </div>
   );
 }
